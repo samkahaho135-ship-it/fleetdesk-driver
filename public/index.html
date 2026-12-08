@@ -197,7 +197,8 @@ signOutButton.addEventListener('click',async()=>{
   if(!response.ok)throw Error('The session could not be ended.');
   screenEl.replaceChildren();
   $('nav').replaceChildren();
-  location.replace('/login?next='+encodeURIComponent(location.pathname));
+  const result = await response.json().catch(() => ({}));
+  location.replace(result.logout === '/cdn-cgi/access/logout' ? result.logout : '/login?next='+encodeURIComponent(location.pathname));
  }catch{
   $('notice').textContent='Sign-out failed. Please try again.';
   signOutButton.disabled=false;
