@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FleetDesk · Driver operations</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#182e2b;font:16px/1.5 Inter,Arial,sans-serif}aside{background:#142d29;color:white;width:232px;padding:30px 18px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;font-size:27px;letter-spacing:-1.6px;font-weight:750}.logo{width:35px;height:35px;border-radius:9px;background:#caf476;display:grid;place-items:center;color:#1a332a;font-size:24px;font-style:italic}.group,.eyebrow{font:700 12px/1.5 monospace;letter-spacing:1.5px;text-transform:uppercase}.group{color:#9bb3ac;margin:34px 10px 10px}nav button{background:none;color:#ccdad6;text-align:left;width:100%;border:0;padding:10px 13px;margin:2px 0;border-radius:7px}nav button.active{color:#d8f5ab;background:#30493e}nav i{display:inline-block;text-align:center;width:24px;margin-right:9px;font-style:normal}.identity{margin-top:auto;border-top:1px solid #476158;padding-top:15px;color:#ccdad6;font-size:14px}main{margin-left:232px;padding:0 clamp(18px,4vw,65px) 55px;max-width:1800px}header{height:66px;display:flex;justify-content:space-between;align-items:center;color:#61746b;font-size:14px;border-bottom:1px solid #d6dfd9}h1{font-size:clamp(29px,3.3vw,50px);line-height:1.05;letter-spacing:-.055em;margin:9px 0}h2{font-size:21px;letter-spacing:-.7px;margin:0 0 16px}.heading,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.heading{margin:35px 0 24px}.eyebrow{color:#587963}button,select,input{font:inherit}button{cursor:pointer;background:#d2f68e;border:1px solid transparent;color:#1e3526;font-weight:650;border-radius:8px;padding:10px 16px}button:hover{filter:brightness(.96)}button:focus-visible,a:focus-visible{outline:3px solid #d99519}.quiet{background:white;border-color:#d6ded7;font-size:14px}button:disabled{opacity:.5;cursor:wait}.card{background:#fff;border:1px solid #dbe2db;border-radius:14px;padding:22px;margin:17px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{padding:19px;background:white;border:1px solid #dbe2db;border-radius:12px}.metric b{display:block;font-size:37px;line-height:1.2;letter-spacing:-2px}.metric small{font-size:14px;color:#53675f}.pipeline{background:#1e4138;color:white;padding:24px;border-radius:15px}.pipeline h2{margin-bottom:28px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.step{border-top:3px solid #8aa99a;padding-top:10px;color:#dce6dd;font-size:14px}.step:last-child{border-color:#cced89}.step b{display:block;font:500 29px monospace;color:white}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:12px 9px;border-bottom:1px solid #e2e9e4;white-space:nowrap}th{font-size:13px;color:#66786c;background:#f8faf8}td button{padding:5px 10px;margin:2px}.empty{padding:20px 0;color:#60756a}.pill{background:#edf4e7;color:#3b5842;padding:4px 9px;border-radius:14px;font-size:13px}dialog{border:1px solid #cbd9cf;border-radius:14px;padding:24px;width:min(450px,94vw);color:inherit}dialog::backdrop{background:#10261f80}label{display:block;font-size:14px;font-weight:650;margin:14px 0}input,select{display:block;width:100%;padding:9px 11px;border:1px solid #b9c8be;border-radius:6px;background:#fff;color:inherit}.formend{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.error{color:#9c341e}#notice:empty{display:none}#notice{background:#ffedcf;padding:12px;border-radius:8px}p{color:#597063}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar input{width:auto}@media(max-width:800px){aside{position:static;width:auto;padding:14px 18px}.brand{font-size:22px}.logo{width:29px;height:29px}.group,.identity{display:none}nav{display:flex;overflow:auto;gap:4px;margin-top:9px}nav button{width:auto;white-space:nowrap;padding:6px 9px;font-size:14px}nav i{display:none}main{margin:0;padding:0 15px 35px}header{height:44px}.heading{margin:23px 0 18px}.metrics{gap:6px}.metric{padding:11px}.metric b{font-size:28px}.steps{grid-template-columns:repeat(3,1fr)}.card,.pipeline{padding:16px}.heading button{font-size:14px;padding:9px}.row{flex-wrap:wrap}}
+dialog.wide{width:min(920px,95vw);max-height:88vh;overflow:auto}fieldset{border:1px solid #cbd9cf;border-radius:9px;margin:18px 0;padding:15px}legend{font-weight:700;color:#315944}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}.grid label{margin:0}.grid input,.grid select,.grid textarea{margin-top:5px}.grid textarea{width:100%;padding:8px;font:inherit;border:1px solid #b9c8be;border-radius:6px}.grid input[type=checkbox]{width:20px;height:20px}.grid small{color:#61746b}.grid div{overflow-wrap:anywhere}#crumb a{color:inherit}.onboard .grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.onboard fieldset{background:white;padding:clamp(16px,2.2vw,30px)}@media(max-width:680px){header:has(#crumb a){height:auto;min-height:48px}header:has(#crumb a) #today{display:none}}.application-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #dde5df}.application-row>div{flex:1 1 230px;overflow-wrap:anywhere}.application-row>div div{color:#53665c;font-size:14px}.card fieldset{min-width:0}.card .grid a,.card fieldset a{overflow-wrap:anywhere}.attachment{border:1px solid #d1ddd5;border-radius:12px;padding:14px;margin:12px 0}.attachment h3{margin:0}.file-name{font-size:14px;color:#596e61;overflow-wrap:anywhere;margin:3px 0 10px}.attachment img{display:block;width:100%;height:clamp(145px,28vh,260px);object-fit:contain;background:#f5f7f5}.attachment object{display:block;width:100%;height:320px}.file-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.file-actions a{padding:8px 12px;background:#edf3ed;color:#184d38;border:1px solid #cddbcf;border-radius:7px;text-decoration:none;font-weight:650}.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}#signOut{background:#fff;border-color:#cbd9cf;padding:5px 10px;white-space:nowrap}#signOut:disabled{opacity:.6}@media(max-width:480px){.header-actions #today{display:none}}</style><aside><div class="brand"><span class="logo">F</span>FleetDesk</div><div class="group">Driver operations</div><nav id="nav"></nav><div class="identity" id="identity"></div></aside><main><header><span>Workspace &nbsp;/&nbsp; <strong id="crumb">Overview</strong></span><div class="header-actions"><span id="today"></span><button type="button" id="signOut" hidden>Sign out</button></div></header><p id="notice" role="status"></p><section id="screen">Opening workspace…</section></main><dialog id="modal"><form id="form"><h2 id="formTitle"></h2><div id="fields"></div><p class="error" id="err" role="alert"></p><div class="formend"><button class="quiet" type="button" onclick="modal.close()">Cancel</button><button id="save">Save</button></div></form></dialog><script>
+const $=id=>document.getElementById(id),screenEl=$('screen'),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let s,page='Overview',month=new Date().toISOString().slice(0,7),pay=[],pending;
+const stage=['HR review','Technical review','Written test','Safety review','Hired'],icons=['◫','▤','◉','▦','◷','▧','⚙','▥'];
+$('today').textContent=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});if(r.status===401||r.redirected&&new URL(r.url).pathname==='/login'){location.href='/login?next='+encodeURIComponent(location.pathname+location.hash);throw Error('Opening sign-in…')}const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed.');return d}
+const btn=(label,op,id='',cls='quiet')=>'<button class="'+cls+'" data-op="'+op+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+const tbl=(heads,rows,empty)=>rows.length?'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="empty">'+esc(empty)+'</div>';
+const panel=(t,c)=>'<section class="card"><h2>'+t+'</h2>'+c+'</section>';
+const pill=x=>'<span class="pill">'+esc(x)+'</span>';
+const cash=n=>Number(n).toLocaleString('en-IN',{style:'currency',currency:'INR'});
+let reportSets=[],reportPeriod=new Date(Date.now()+19800000).toISOString().slice(0,7),reportIndex=0,reportSearch='';
+function showReports(){
+ const active=reportSets[reportIndex];if(!active)return;
+ screenEl.insertAdjacentHTML('beforeend','<section class="card"><div class="grid"><label>Report<select id="reportType">'+reportSets.map((r,i)=>'<option value="'+i+'">'+esc(r.title)+'</option>').join('')+'</select></label><label>Month for attendance, leave and payroll<input id="reportMonth" type="month" value="'+reportPeriod+'"></label><label>Search records<input id="reportSearch" placeholder="Driver, branch, vendor or status" value="'+esc(reportSearch)+'"></label></div><p id="reportCount"></p><div class="toolbar"><button id="exportCurrent">Download this report</button><button class="quiet" id="exportAll">Download all reports</button></div><div id="reportTable"></div></section>');
+ const filtered=r=>r.rows.filter(row=>row.some(value=>String(value??'').toLowerCase().includes(reportSearch.trim().toLowerCase())));
+ function refresh(){const r=reportSets[reportIndex],rows=filtered(r);$('exportCurrent').textContent=r.title==='Driver Master Report'?'Download Master Excel':'Download this report';$('reportCount').textContent=r.scope+' · '+rows.length+' records';$('reportTable').innerHTML=tbl(r.columns,rows.map(row=>row.map(esc)),'No matching records.')}
+ $('reportType').value=reportIndex;$('reportType').onchange=e=>{reportIndex=Number(e.target.value);refresh()};$('reportSearch').oninput=e=>{reportSearch=e.target.value;refresh()};$('reportMonth').onchange=async e=>{if(e.target.value){reportPeriod=e.target.value;await go('Reports')}};
+ function download(all){const selected=all?reportSets:[reportSets[reportIndex]];const blob=excelWorkbook(selected.map(r=>({title:r.title,rows:[r.columns,...filtered(r)]})));const link=document.createElement('a');const url=URL.createObjectURL(blob);link.href=url;link.download='FleetDesk-'+(all?'All-reports':selected[0].title)+'-'+reportPeriod+'.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+ $('exportCurrent').onclick=()=>download(false);$('exportAll').onclick=()=>download(true);refresh()
+}
+function excelWorkbook(sheets){
+ const xml=v=>String(v??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rels='http://schemas.openxmlformats.org/package/2006/relationships',office='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const files={'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>',
+ '_rels/.rels':'<Relationships xmlns="'+rels+'"><Relationship Id="r1" Type="'+office+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+office+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.title)+'" sheetId="'+(i+1)+'" r:id="r'+(i+1)+'"/>').join('')+'</sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+rels+'">'+sheets.map((_,i)=>'<Relationship Id="r'+(i+1)+'" Type="'+office+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>'};
+ sheets.forEach((sheet,i)=>{files['xl/worksheets/sheet'+(i+1)+'.xml']='<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="'+sheet.rows[0].length+'" width="23" customWidth="1"/></cols><sheetData>'+sheet.rows.map(row=>'<row>'+row.map(v=>typeof v==='number'?'<c><v>'+v+'</v></c>':'<c t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>'});
+ return zipWorkbook(files)
+}
+// Excel workbooks are ZIP containers. Store each XML part with its length and CRC.
+function zipWorkbook(files){
+ const enc=new TextEncoder(),chunks=[],directory=[];
+ const table=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n>>>1)^(n&1?0xedb88320:0);return n>>>0});
+ function header(size){const bytes=new Uint8Array(size),v=new DataView(bytes.buffer);return {bytes,u16:(p,n)=>v.setUint16(p,n,true),u32:(p,n)=>v.setUint32(p,n,true)}}
+ let offset=0,dirSize=0;
+ for(const [name,xml] of Object.entries(files)){const path=enc.encode(name),data=enc.encode(xml);let crc=0xffffffff;for(const byte of data)crc=(crc>>>8)^table[(crc^byte)&255];crc=(crc^0xffffffff)>>>0;
+ const h=header(30);h.u32(0,0x04034b50);h.u16(4,20);h.u32(14,crc);h.u32(18,data.length);h.u32(22,data.length);h.u16(26,path.length);chunks.push(h.bytes,path,data);
+ const c=header(46);c.u32(0,0x02014b50);c.u16(4,20);c.u16(6,20);c.u32(16,crc);c.u32(20,data.length);c.u32(24,data.length);c.u16(28,path.length);c.u32(42,offset);directory.push(c.bytes,path);dirSize+=46+path.length;offset+=30+path.length+data.length}
+ const end=header(22),count=Object.keys(files).length;end.u32(0,0x06054b50);end.u16(8,count);end.u16(10,count);end.u32(12,dirSize);end.u32(16,offset);return new Blob([...chunks,...directory,end.bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+
+const roleMenus={
+ HR:{Overview:'Overview',Requirements:'Driver Requirements',Applications:'Driver Applications',Attendance:'Attendance','Leave & exits':'Leave & Exits',Payroll:'Payroll','Team access':'Team Access',Reports:'Reports'},
+ Vendor:{Requirements:'Assigned Requirements'},
+ Technical:{Applications:'Technical Assessments'},
+ Safety:{Applications:'Safety Clearances'}
+};
+function workspacePages(role){return Object.keys(roleMenus[role]||{})}
+function menuLabel(p){return roleMenus[s.user.role]?.[p]||p}
+function render(){const hr=s.user.role==='HR',vendor=s.user.role==='Vendor';const pages=workspacePages(s.user.role);
+ $('nav').innerHTML=pages.map((p,i)=>'<button class="'+(page===p?'active':'')+'" data-page="'+esc(p)+'"><i>'+icons[i]+'</i>'+esc(menuLabel(p))+'</button>').join('');$('identity').textContent=s.user.name+' · '+s.user.role;$('crumb').textContent=menuLabel(page);
+ const hired=s.people.filter(p=>p.stage==='Hired'), active=hired.filter(p=>!p.last||p.last>=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}));const filled=r=>hired.filter(p=>p.req===r.id).length;
+ const reqTable=tbl(['Requirement','Branch','Assigned vendor','Hired / required',''],s.req.map(r=>[esc(r.title),esc(r.branch),esc(r.vendor),filled(r)+' / '+r.count,vendor&&filled(r)<r.count?btn('Submit Driver','apply',r.id):pill(filled(r)>=r.count?'Filled':'Open')]),hr?'Create a requirement and assign it to a vendor.':'Assigned requirements will appear here.');
+ const headings={'Overview':'Operations overview','Requirements':'Driver requirements','Applications':'Hiring applications','Attendance':'Driver attendance','Leave & exits':'Leave & resignations','Payroll':'Monthly payroll','Team access':'Team access','Reports':'Driver reports'};
+ let h='<div class="heading"><div><div class="eyebrow">'+esc(s.user.role)+' workspace</div><h1>'+(page==='Applications'&&!hr?esc(s.user.role)+' review queue':headings[page])+'</h1></div>'+((page==='Overview'||page==='Requirements')&&hr?btn('+ New requirement','require','',''):page==='Team access'?btn('+ Add member','member','',''):'')+'</div>';
+ if(page==='Overview'){const metrics=[['Open positions',s.req.reduce((n,r)=>n+Math.max(0,r.count-filled(r)),0)],['In approval',s.people.filter(p=>stage.slice(0,4).includes(p.stage)).length],['Hired drivers',hired.length]];h+='<div class="metrics">'+metrics.map(([label,n])=>'<div class="metric"><small>'+label+'</small><b>'+n+'</b></div>').join('')+'</div><section class="pipeline" style="margin-top:18px"><h2>Hiring pipeline</h2><div class="steps">'+stage.map(t=>'<div class="step"><b>'+s.people.filter(p=>p.stage===t).length+'</b>'+t+'</div>').join('')+'</div></section>'+panel('Driver requirements',reqTable)}
+ if(page==='Requirements')h+=panel('Assigned requirements',reqTable);
+ if(page==='Applications'&&hr)h+=panel('Application register',s.people.length?s.people.map(p=>{const r=s.req.find(row=>row.id===p.req);return '<article class="application-row"><div><strong>'+esc(p.name)+'</strong><div>'+esc([p.profile?.code,r?.title,r?.branch].filter(Boolean).join(' · '))+'</div></div>'+pill(p.stage)+btn(p.stage==='HR review'?'Review Application':'View Details','review',p.id)+'</article>'}).join(''):'Vendor submissions will appear here.');
+ if(page==='Applications'&&!hr)h+=panel('Pending reviews',tbl(['Driver','Requirement','Mobile','Licence','Stage','Action'],s.people.map(p=>{let review=({'HR review':'HR','Technical review':'Technical','Written test':'Technical','Safety review':'Safety'})[p.stage]===s.user.role;return [(hr||vendor)?btn(p.name,'profile',p.id):esc(p.name),esc(s.req.find(r=>r.id===p.req)?.title),esc(p.phone),esc(p.licence),pill(p.stage),(p.sheet&&!vendor?'<a href="/api/sheet?id='+p.id+'">Download test</a> ':'')+(review&&p.stage==='Safety review'?btn('Safety Assessment','safety',p.id):review&&p.stage==='Technical review'?btn('Technical Assessment','assessment',p.id):review?btn(p.stage==='Written test'?'Upload test':'Approve','advance',p.id)+btn('Reject','reject',p.id):'')]}),'No applications are awaiting your review.'));
+ if(page==='Team access')h+=panel('Workspace members','<p>Add users by email and share the FleetDesk link. Each user signs in with their own email.</p>'+tbl(['Name','Sign-in email','Role','Access',''],s.members.map(m=>[esc(m.name),esc(m.email),pill(m.role),pill(m.disabled?'Disabled':'Enabled'),m.email===s.user.email?'':btn('Manage access','member-access',m.email)]),''));
+ const rows=(data)=>Object.entries(data).sort((a,b)=>b[0].slice(-10).localeCompare(a[0].slice(-10))).map(([k,v])=>[esc(hired.find(p=>p.id===k.slice(0,-11))?.name),esc(k.slice(-10)),pill(v)]);
+ if(page==='Attendance')h+=panel('Attendance register','<div class="toolbar">'+btn('Sync attendance API','sync')+btn('Record attendance','mark')+'</div><p>'+esc(s.synced||'No API sync recorded.')+'</p>'+tbl(['Driver','Date','Status'],rows({...s.att,...s.leave}),'Attendance records will appear here.'));
+ if(page==='Leave & exits')h+=panel('Leave register',btn('Record or clear leave','leave')+tbl(['Driver','Date','Leave'],rows(s.leave),'No leave recorded.'))+panel('Resignations',btn('Record resignation','exit')+tbl(['Driver','Resignation date','Last working day','Reason'],hired.filter(p=>p.last).map(p=>[esc(p.name),p.notice,p.last,esc(p.reason)]),'No resignations recorded.'));
+ if(page==='Payroll')h+=panel('Payroll review','<div class="toolbar"><input id="period" aria-label="Payroll month" type="month" value="'+month+'">'+(s.runs[month]?pill('Finalized'):btn('Finalize month','final'))+'</div><p>Monthly salary × payable days ÷ calendar days. Present, paid leave and paid off days count as payable.</p>'+tbl(['Driver','Payable days','Missing days','Payable salary'],pay.map(p=>[esc(p.name),p.paid,p.missing,cash(p.net)]),'No hired drivers in this month.'));
+ screenEl.innerHTML=h;if(page==='Reports'&&hr)showReports();if($('period'))$('period').onchange=async e=>{month=e.target.value;await go('Payroll')}}
+async function go(p){const pages=workspacePages(s.user.role);if(!pages.includes(p))p=pages[0];$('notice').textContent='';try{if(p==='Reports')reportSets=await api('/api/reports?month='+reportPeriod);if(p==='Payroll')pay=await api('/api/pay?month='+month);page=p;render()}catch(e){$('notice').textContent=e.message}}
+const input=(k,label,type='text',attrs='')=>'<label>'+label+'<input required name="'+k+'" type="'+type+'" '+attrs+'></label>';
+const select=(k,label,arr)=>'<label>'+label+'<select required name="'+k+'"><option value="">Select…</option>'+arr.map(([v,t])=>'<option value="'+esc(v)+'">'+esc(t)+'</option>').join('')+'</select></label>';
+const choices=(k,t,arr)=>select(k,t,arr.map(a=>[a,a]));
+const groups=[
+ ['Basic details',[['code','Driver Code'],['name','Driver name'],['phone','Mobile Number','tel'],['dob','Date of Birth','date'],['category','Driver Category'],['gender','Gender','select'],['location','Location'],['guarantor','Guarantor Name'],['pin','PIN code'],['city','City'],['address','Address','textarea',true]]],
+ ['Family details',[['father','Father Name','text',true],['mother','Mother Name','text',true],['spouse','Spouse Name','text',true]]],
+ ['Licence details',[['licence','Licence Number'],['rto','Issued by RTO'],['validFrom','Validity From Date','date',true],['validTo','Validity to Date','date',true],['initialIssue','Licence initial issue date','date',true],['currentIssue','Licence current issue date','date',true],['verifiedDate','Licence Verified Date','date',true],['verified','Licence Verified','checkbox',true]]]
+];
+const kinds=['Passport-size Photo','Aadhaar','PAN','DL','Other'];
+function onboarding(req){const r=s.req.find(r=>r.id===req);return groups.map(([section,fields])=>'<fieldset><legend>'+section+'</legend><div class="grid">'+fields.map(([key,label,type='text',optional])=>{
+ if(key==='code')return '<label>Driver Code<input readonly placeholder="Assigned on submission"></label>';
+ const attrs=' name="'+key+'" '+(optional?'':'required')+' ';
+ let control=type==='select'?'<select'+attrs+'><option value="">Select gender</option>'+['Male','Female','Other','Prefer not to say'].map(t=>'<option>'+t+'</option>').join('')+'</select>':type==='textarea'?'<textarea maxlength="250"'+attrs+'></textarea>':'<input type="'+type+'"'+attrs+(key==='phone'?'inputmode="numeric" pattern="[0-9]{10}" maxlength="10"':key==='pin'?'inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6"':key==='location'?'value="'+esc(r?.branch)+'"':'maxlength="250"')+'>';
+ return '<label>'+label+(optional?'':' *')+control+'</label>'}).join('')+'</div></fieldset>').join('')+'<fieldset><legend>Attachments</legend><p>Optional · PDF, JPG or PNG · up to 3 MB per file</p><div class="grid">'+kinds.map(k=>'<label>'+(k==='Passport-size Photo'?'Passport-size Photo (JPG or PNG)':k==='Other'?'Other Attachments (up to 5)':k==='DL'?'Driving Licence (DL)':k+' Card')+'<input type="file" name="'+k+'" accept="'+(k==='Passport-size Photo'?'.jpg,.jpeg,.png':'.pdf,.jpg,.jpeg,.png')+'" '+(k==='Other'?'multiple':'')+'></label>').join('')+'</div></fieldset>'}
+function attachmentCard(id,doc,safety=false){
+ const download='/api/document?id='+encodeURIComponent(id)+'&amp;index='+encodeURIComponent(doc.index)+(safety?'&amp;scope=safety':''),preview=download+'&amp;view=preview';
+ const title=esc(doc.kind),name=esc(doc.name);
+ const viewer=doc.type==='application/pdf'?'<object type="application/pdf" data="'+preview+'" aria-label="'+title+' PDF preview"><p>Use Full preview to open this PDF.</p></object>':'<a href="'+preview+'" target="_blank" rel="noopener"><img loading="lazy" src="'+preview+'" alt="'+title+' preview"></a>';
+ return '<article class="attachment"><h3>'+title+'</h3><div class="file-name">'+name+'</div>'+viewer+'<div class="file-actions"><a href="'+preview+'" target="_blank" rel="noopener">Full preview</a><a download href="'+download+'">Download</a></div></article>';
+}
+function profileFields(p,id){return groups.map(([title,fields])=>'<fieldset><legend>'+title+'</legend><div class="grid">'+fields.map(([k,l])=>'<div><small>'+l+'</small><div>'+esc(k==='verified'&&typeof p[k]==='boolean'?(p[k]?'Yes':'No'):p[k]||'—')+'</div></div>').join('')+'</div></fieldset>').join('')+'<fieldset><legend>Attachments</legend>'+(p.docs.length?p.docs.map(d=>attachmentCard(id,d)).join(''):'No files uploaded.')+'</fieldset>'}
+async function showProfile(id){try{const p=await api('/api/profile?id='+id);$('modal').classList.add('wide');$('formTitle').textContent=p.name+' · Onboarding details';$('fields').innerHTML=profileFields(p,id);$('err').textContent='';$('save').hidden=true;$('modal').showModal()}catch(e){$('notice').textContent=e.message}}
+
+function updateDetails(p){
+ return panel('Submission and review history',tbl(['Activity','User name','Date (IST)','Time (IST)'],(p.updates||[]).map(r=>[esc(r.label),esc(r.user||'—'),esc(r.date||'—'),esc(r.time||'—')]),'No recorded updates.'));
+}
+function dialog(op,id){if(op==='safety'){location.hash='applications/'+id+'/safety';return}if(op==='assessment'){location.hash='applications/'+id+'/assessment';return}if(op==='review'){location.hash='applications/'+id+'/review';return}if(op==='apply'){location.hash='requirements/'+id+'/onboarding';return}if(op==='profile')return showProfile(id);$('modal').classList.remove('wide');$('save').hidden=false;let title='',html='',p=s.people.find(p=>p.id===id);pending={action:op,id};const driver=select('id','Driver',s.people.filter(p=>p.stage==='Hired'&&(op!=='exit'||!p.last)).map(p=>[p.id,p.name]));
+ if(op==='member'){title='Add team member';html=input('name','Name or vendor company')+input('email','Sign-in email','email')+choices('role','Workspace role',['Vendor','HR','Technical','Safety'])}
+ if(op==='member-access'){
+  const member=s.members.find(m=>m.email===id);
+  title='Manage access';
+  html='<p>'+esc(member.email)+'</p>'+select('role','Workspace role',['Vendor','HR','Technical','Safety'].map(role=>[role,role]))+select('access','Access',[['Enabled','Enabled'],['Disabled','Disabled']]);
+ }
+ if(op==='require'){if(!s.members.some(m=>m.role==='Vendor'&&!m.disabled)){$('notice').textContent='Add your first vendor, then create the requirement.';return dialog('member','')}title='New driver requirement';html=input('title','Position or vehicle type')+input('branch','Branch / location')+input('count','Drivers required','number','min="1" max="1000" value="1"')+select('vendor','Assigned vendor',s.members.filter(m=>m.role==='Vendor'&&!m.disabled).map(m=>[m.email,m.name+' · '+m.email]))}
+ if(op==='advance'||op==='reject'){pending.stage=p.stage;title=op==='reject'?'Reject application':p.stage==='Written test'?'Upload written test':'Approve '+p.name;html=op==='reject'?input('reason','Reason for rejection'):p.stage==='HR review'?input('external','Driver ID in attendance app')+input('salary','Monthly salary (₹)','number','min=".01" step=".01"'):p.stage==='Written test'?input('sheet','Answer sheet · PDF, JPG or PNG (up to 3 MB)','file','accept=".pdf,.jpg,.jpeg,.png"'):'<p>'+esc(p.stage==='Safety review'?'Safety approval hires this driver with today as the joining date.':'Send this application to the written test stage.')+'</p>'}
+ if(op==='leave'||op==='mark'){title=op==='leave'?'Manage driver leave':'Record attendance';html=driver+input('date',op==='leave'?'From date':'Attendance date','date')+(op==='leave'?input('end','Through date','date'):'')+choices('status','Status',op==='leave'?['Paid leave','Unpaid leave','Clear leave']:['Present','Absent','Paid off'])}
+ if(op==='exit'){title='Record resignation';html=driver+input('notice','Resignation date','date')+input('last','Last working day','date')+input('reason','Reason')}
+ if(op==='sync'){title='Sync attendance';html='<p>Import records from the configured driver app. HR corrections and finalized months are preserved.</p>'}
+ if(op==='final'){title='Finalize payroll';pending.month=month;html='<p>Lock the reviewed salaries and attendance for '+month+'.</p>'}
+ $('formTitle').textContent=title;$('fields').innerHTML=(p&&['advance','reject'].includes(op)?updateDetails(p):'')+html;
+ if(op==='member-access'){
+  const member=s.members.find(m=>m.email===id);
+  $('form').elements.role.value=member.role;
+  $('form').elements.access.value=member.disabled?'Disabled':'Enabled';
+ }
+ $('err').textContent='';$('modal').showModal()}
+async function reviewApplication(id){
+ const item=s.people.find(p=>p.id===id);
+ if(!item||s.user.role!=='HR'){location.replace('#Applications');return}
+ page='Applications';render();const hash=location.hash;
+ $('crumb').innerHTML='<a href="#Applications">Applications</a> / Application review';
+ screenEl.textContent='Loading submitted details…';$('notice').textContent='';window.scrollTo(0,0);
+ try{
+ const data=await api('/api/profile?id='+id);if(location.hash!==hash)return;
+ const r=s.req.find(r=>r.id===item.req);
+ screenEl.innerHTML='<div class="heading"><div><div class="eyebrow">HR application review</div><h1>'+esc(data.name)+'</h1><p>'+esc([data.code,r?.title,r?.branch,r?.vendor].filter(Boolean).join(' · '))+'</p>'+pill(item.stage)+'</div></div>'+updateDetails(item)+'<div class="card">'+profileFields(data,id)+'</div>';
+ const assessment=item.technicalAssessment;
+ if(assessment)screenEl.insertAdjacentHTML('beforeend',panel('Practical driving assessment','<p>'+esc([assessment.outcome,assessment.date,assessment.vehicle,assessment.location,assessment.reviewer].join(' · '))+'</p>'+tbl(['Practical test','Result'],assessment.results.map(row=>[esc(row.label),pill(row.result)]),'')+'<p>'+esc(assessment.remarks)+'</p>'));
+ if(item.safety)screenEl.insertAdjacentHTML('beforeend',safetyReport(item));
+ if(item.sheet)screenEl.insertAdjacentHTML('beforeend','<p><a href="/api/sheet?id='+id+'">Download written test</a></p>');
+ if(item.stage!=='HR review')return;
+ screenEl.insertAdjacentHTML('beforeend','<form class="card" id="decision"><h2>HR decision</h2><label>Decision<select name="decision" required><option value="">Select decision</option><option value="advance">Approve for technical review</option><option value="reject">Reject application</option></select></label><div id="decisionFields"></div><p class="error" role="alert"></p><button>Save decision</button></form>');
+ const form=$('decision');
+ form.elements.decision.onchange=e=>{$('decisionFields').innerHTML=e.target.value==='advance'?input('external','Driver ID in attendance app')+input('salary','Monthly salary (₹)','number','min=".01" step=".01"'):e.target.value==='reject'?input('reason','Reason for rejection'):''};
+ form.onsubmit=async e=>{e.preventDefault();const button=form.querySelector('button');button.disabled=true;try{const values=Object.fromEntries(new FormData(form));s=await api('/api/action',{id,stage:'HR review',action:values.decision,...values});if(form.isConnected){history.replaceState(null,'','#Applications');await go('Applications');$('notice').textContent=values.decision==='advance'?'Driver approved for technical review.':'Application rejected.'}}catch(ex){form.querySelector('.error').textContent=ex.message}finally{button.disabled=false}};
+ }catch(ex){if(location.hash===hash)screenEl.textContent=ex.message}
+}
+function assessmentPage(id){
+ const p=s.people.find(row=>row.id===id);
+ if(s.user.role!=='Technical'||p?.stage!=='Technical review'){location.replace('#Applications');return}
+ page='Applications';render();const req=s.req.find(row=>row.id===p.req);
+ $('notice').textContent='';$('crumb').innerHTML='<a href="#Applications">Technical Assessments</a> / Technical assessment';
+ const today=new Date(Date.now()+19800000).toISOString().slice(0,10);
+ screenEl.innerHTML='<div class="heading"><div><div class="eyebrow">Technical review</div><h1>Practical driving assessment</h1><p>'+esc(p.name)+' · '+esc(req?.title)+' · '+esc(req?.branch)+'</p></div></div>'+updateDetails(p)+'<form id="practical" class="card"><fieldset><legend>Test details</legend><div class="grid">'+input('testDate','Test date','date','value="'+today+'" max="'+today+'"')+input('vehicle','Test vehicle number')+input('location','Test location','text','value="'+esc(req?.branch)+'"')+'</div></fieldset><fieldset><legend>Observed practical tests</legend><div class="grid">'+s.technicalChecks.map(([key,label])=>choices(key,label,key==='trailer'?['Pass','Fail','Not applicable']:['Pass','Fail'])).join('')+'</div></fieldset><label>Reviewer remarks<input name="remarks" maxlength="250"></label><p id="outcome" aria-live="polite"></p><p class="error" role="alert"></p><button type="submit">Save assessment</button></form>';
+ const form=$('practical'),button=form.querySelector('button');window.scrollTo(0,0);
+ function failed(){return s.technicalChecks.some(([key])=>form.elements[key].value==='Fail')}
+ function update(){const fail=failed();form.elements.remarks.required=fail;$('outcome').textContent=fail?'A failed check rejects this application. Record the reason in remarks.':'Passing all applicable checks sends the driver to the written test.';button.textContent=fail?'Save and reject application':'Approve for written test'}
+ form.onchange=update;update();
+ form.onsubmit=async e=>{e.preventDefault();button.disabled=true;try{const values=Object.fromEntries(new FormData(form));const results=Object.fromEntries(s.technicalChecks.map(([key])=>[key,values[key]]));s=await api('/api/action',{id,stage:p.stage,action:failed()?'reject':'advance',results,testDate:values.testDate,vehicle:values.vehicle,location:values.location,remarks:values.remarks});if(form.isConnected){history.replaceState(null,'','#Applications');await go('Applications');$('notice').textContent='Technical assessment saved.'}}catch(ex){form.querySelector('.error').textContent=ex.message}finally{button.disabled=false}};
+}
+function safetyReport(p){
+ const a=p.safety;if(!a)return '';
+ return panel('Saved safety assessment','<p>'+esc([a.passed?'All checks passed':'Retraining required',a.date,a.location,a.reviewer].join(' · '))+'</p>'+tbl(['Safety check','Result'],a.results.map(r=>[esc(r.label),pill(r.result)]),'')+'<p>'+esc(a.remarks)+'</p>'+a.docs.map((d,index)=>attachmentCard(p.id,{...d,index},true)).join('')+(a.approvedBy?'<p>Approved by '+esc(a.approvedBy)+'</p>':''));
+}
+function safetyPage(id,edit=false){
+ const p=s.people.find(row=>row.id===id);
+ if(s.user.role!=='Safety'||p?.stage!=='Safety review'){location.replace('#Applications');return}
+ page='Applications';render();$('crumb').innerHTML='<a href="#Applications">Safety Clearances</a> / Safety clearance';$('notice').textContent='';
+ const req=s.req.find(r=>r.id===p.req),a=p.safety,t=p.technicalAssessment;
+ screenEl.innerHTML='<div class="heading"><div><div class="eyebrow">Safety review</div><h1>Driver safety clearance</h1><p>'+esc([p.name,p.code,req?.branch].filter(Boolean).join(' · '))+'</p></div></div>'+updateDetails(p)+panel('Previous tests',(t?tbl(['Technical check','Result'],t.results.map(r=>[esc(r.label),pill(r.result)]),''):'<p>No detailed practical checklist recorded.</p>')+'<a href="/api/sheet?id='+id+'">Download written test</a>')+safetyReport(p);
+ if(a&&!edit){
+ screenEl.insertAdjacentHTML('beforeend','<section class="card"><h2>Clearance decision</h2><div class="toolbar"><button class="quiet" id="editSafety">Update assessment</button>'+ (a.passed?'<button id="hireSafety">Approve safety and hire driver</button>':'<span>Repeat failed checks after retraining.</span>')+btn('Reject application','reject',id)+'</div></section>');
+ $('editSafety').onclick=()=>safetyPage(id,true);
+ if($('hireSafety'))$('hireSafety').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{s=await api('/api/action',{action:'advance',id,stage:p.stage,revision:a.revision});history.replaceState(null,'','#Applications');await go('Applications');$('notice').textContent=p.name+' hired after safety clearance.'}catch(err){$('notice').textContent=err.message}finally{b.disabled=false}};
+ return;
+ }
+ const today=new Date(Date.now()+19800000).toISOString().slice(0,10);
+ screenEl.insertAdjacentHTML('beforeend','<form id="safetyForm" class="card"><fieldset><legend>Assessment details</legend><div class="grid">'+input('date','Assessment date','date','value="'+today+'" max="'+today+'"')+input('location','Test location','text','value="'+esc(a?.location||req?.branch)+'"')+'</div></fieldset><fieldset><legend>Safety checks</legend><div class="grid">'+s.safetyChecks.map(([key,label])=>choices(key,label,['Pass','Needs retraining'])).join('')+'</div></fieldset><fieldset><legend>Supporting documents</legend><p>Attach at least one record. PDF, JPG or PNG, up to 3 MB per file. Previously saved evidence is retained.</p><div class="grid">'+s.safetyFiles.map(kind=>'<label>'+esc(kind)+'<input type="file" name="'+esc(kind)+'" accept=".pdf,.jpg,.jpeg,.png"></label>').join('')+'</div></fieldset><label>Observations / retraining required<input maxlength="250" name="remarks"></label><label><input style="display:inline;width:auto" type="checkbox" required name="reviewed"> I reviewed the written test.</label><p class="error" role="alert"></p><button>Save assessment for clearance</button></form>');
+ const f=$('safetyForm');f.onchange=()=>{f.elements.remarks.required=s.safetyChecks.some(([k])=>f.elements[k].value==='Needs retraining')};
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;try{const data=new FormData(f);data.set('id',id);data.set('revision',a?.revision||'');for(const file of data.values())if(typeof file!=='string'&&file.size>3*1024*1024)throw Error('Choose files up to 3 MB each.');const res=await fetch('/api/safety-assessment',{method:'POST',body:data});const updated=await res.json();if(!res.ok)throw Error(updated.error||'Unable to save assessment.');s=updated;if(f.isConnected){safetyPage(id);$('notice').textContent='Assessment saved. Review the results before the final decision.';window.scrollTo(0,0)}}catch(err){f.querySelector('.error').textContent=err.message}finally{b.disabled=false}};
+}
+
+function route(){
+ if(!s)return;
+ const safety=location.hash.match(/^#applications\/([a-zA-Z0-9-]+)\/safety$/);if(safety&&s.user.role==='Safety')return safetyPage(safety[1]);
+ const assessment=location.hash.match(/^#applications\/([a-zA-Z0-9-]+)\/assessment$/);if(assessment&&s.user.role==='Technical')return assessmentPage(assessment[1]);
+ const review=location.hash.match(/^#applications\/([a-zA-Z0-9-]+)\/review$/);if(review&&s.user.role==='HR')return reviewApplication(review[1]);
+ const match=location.hash.match(/^#requirements\/([a-zA-Z0-9-]+)\/onboarding$/);
+ if(!match){const name=location.hash.slice(1);const pages=workspacePages(s.user.role);const dest=pages.find(p=>encodeURIComponent(p)===name);return go(dest||pages[0])}
+ const id=match[1],r=s.req.find(row=>row.id===id);
+ if(s.user.role!=='Vendor'||!r){location.replace('#'+workspacePages(s.user.role)[0]);return}
+ page='Requirements';render();$('notice').textContent='';$('crumb').innerHTML='<a href="#Requirements">Assigned Requirements</a> &nbsp;/&nbsp; Driver onboarding form';
+ screenEl.innerHTML='<div class="heading"><div><div class="eyebrow">Vendor workspace</div><h1 tabindex="-1" id="onboardTitle">Driver onboarding form</h1><p>'+esc(r.title)+' · '+esc(r.branch)+'</p></div></div><form class="onboard" id="driverForm">'+onboarding(id)+'<p class="error" role="alert" id="driverError"></p><div class="formend"><button type="button" class="quiet" data-page="Requirements">Cancel</button><button type="submit">Submit Driver</button></div></form>';
+ window.scrollTo(0,0);$('onboardTitle').focus({preventScroll:true});
+ $('driverForm').onsubmit=async e=>{e.preventDefault();const form=e.target,button=form.querySelector('[type=submit]'),error=$('driverError');button.disabled=true;error.textContent='';try{const data=new FormData(e.target);data.set('req',id);for(const file of data.values())if(typeof file!=='string'&&file.size>3*1024*1024)throw Error('Choose files up to 3 MB each.');if(data.getAll('Other').length>5)throw Error('Choose up to 5 other attachments.');const response=await fetch('/api/onboard',{method:'POST',body:data});const result=await response.json();if(!response.ok)throw Error(result.error||'Submission failed.');s=result;if(form.isConnected){history.replaceState(null,'','#Requirements');await go('Requirements');$('notice').textContent='Driver '+result.assignedCode+' submitted for HR review.'}}catch(ex){error.textContent=ex.message}finally{button.disabled=false}};
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(b?.dataset.page)location.hash=encodeURIComponent(b.dataset.page);if(b?.dataset.op)dialog(b.dataset.op,b.dataset.id)});
+$('form').onsubmit=async e=>{e.preventDefault();$('save').disabled=true;try{let x={...pending,...Object.fromEntries(new FormData(e.target))};if(x.sheet){if(x.sheet.size>3100000)throw Error('Choose a file under 3 MB.');x.sheet=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(x.sheet)})}s=await api('/api/action',x);$('modal').close();await go(page);$('notice').textContent=x.action==='sync'?s.synced:'Saved successfully.'}catch(e){$('err').textContent=e.message}finally{$('save').disabled=false}};
+const signOutButton=$('signOut');
+signOutButton.addEventListener('click',async()=>{
+ signOutButton.disabled=true;
+ try{
+  const response=await fetch('/api/auth/sign-out',{
+   method:'POST',credentials:'same-origin',headers:{Accept:'application/json'},redirect:'error'
+  });
+  if(!response.ok)throw Error('The session could not be ended.');
+  screenEl.replaceChildren();
+  $('nav').replaceChildren();
+  location.replace('/login?next='+encodeURIComponent(location.pathname));
+ }catch{
+  $('notice').textContent='Sign-out failed. Please try again.';
+  signOutButton.disabled=false;
+ }
+});
+window.addEventListener('pageshow',event=>{
+ if(event.persisted)location.reload();
+});
+const rolePaths={HR:'/hr',Vendor:'/vendor',Safety:'/safety',Technical:'/technical'};
+api('/api/state').then(d=>{
+ s=d;
+ signOutButton.hidden=false;
+ const workspace=rolePaths[s.user.role];
+ if(!workspace)throw Error('Contact HR to check your workspace role.');
+ if(location.pathname!==workspace){
+  const hash=location.pathname==='/'?location.hash:'';
+  history.replaceState(null,'',workspace+hash);
+ }
+ return route();
+}).catch(e=>{screenEl.textContent=e.message});
+</script></html>
